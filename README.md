@@ -1,14 +1,27 @@
-# Corporate Res### Single Company Report
+# Corporate Research Report Generator
 
-```bash
-python runOpenAIPromptForDocx.py --prompt "template.txt" --sub "CORPORATE_NAME=Apple Inc." "TARGET_DATE=August 30, 2025" --model "gpt-3.5-turbo"
-```
+This tool generates detailed company research reports using OpenAI's GPT model, with support for both single and batch report generation.
 
-Note: The batch script automatically formats dates as "Month DD, YYYY" (e.g., "August 30, 2025") for optimal readability in the generated report.
+## Quick Start
 
-Arguments:eport Generator
+1. Clone the repository and run setup:
 
-This tool generates detailed company reports using OpenAI's GPT model, with support for both single and batch report generation.
+   ```bash
+   python setup.py
+   ```
+
+2. Edit `.env` file and add your OpenAI API key
+
+3. Activate the virtual environment:
+   - PowerShell: `.venv\Scripts\Activate.ps1`
+   - CMD: `.venv\Scripts\activate.bat`
+   - Unix/Mac: `source .venv/bin/activate`
+
+4. Generate a report:
+
+   ```bash
+   python cli.py --company "Apple Inc." --template corporateReport-Templatev3.pgsql
+   ```
 
 ## Features
 
@@ -24,59 +37,80 @@ This tool generates detailed company reports using OpenAI's GPT model, with supp
 ### Single Company Report
 
 ```bash
-python generateDocxCompanyReport.py --prompt "template.txt" --sub "CORPORATE_NAME=Apple Inc." "TARGET_DATE=08302025" --model "gpt-3.5-turbo"
+python cli.py --company "Apple Inc." --template corporateReport-Templatev3.pgsql
 ```
 
-Arguments:
-- `--prompt`: Template file or string to send to OpenAI (supports variable substitution)
-- `--sub`: Key-value pairs for variable substitution in the format:
-  - `CORPORATE_NAME`: Company name (e.g., "Apple Inc.")
-  - `TARGET_DATE`: Date in MMDDYYYY format (e.g., "08302025" for August 30, 2025)
-- `--prompt`: Template file or string to send to OpenAI (supports variable substitution)
-- `--sub`: Key-value pairs for variable substitution (format: "KEY=value")
-- `--model`: OpenAI model to use (default: gpt-3.5-turbo)
-
-### Batch Processing
+### Multiple Companies (Batch)
 
 ```bash
-python batchGenerateCompanyReports.py
+python cli.py --company "Apple Inc." "Microsoft" "Google" --template corporateReport-Templatev3.pgsql
 ```
 
-The batch script:
-- Reads a list of companies to process
-- Calls the main report generator for each company
-- Handles any errors during batch processing
-- Maintains the same formatting and structure across all reports
+### Optional Parameters
+
+```bash
+python cli.py --company "Apple Inc." \
+  --template corporateReport-Templatev3.pgsql \
+  --model gpt-4 \
+  --date "January 12, 2026" \
+  --out_path ./custom_output
+```
+
+**Arguments:**
+
+- `--company`: Company name(s) - space separated for batch processing
+- `--template`: Template filename from the `prompts/` directory
+- `--model`: OpenAI model to use (optional, default: gpt-3.5-turbo)
+- `--date`: Report date in natural language format (optional, defaults to today)
+- `--out_path`: Custom output directory (optional, defaults to `./out`)
+
+**Note:** If no date is provided, the system automatically uses today's date. For private companies or when financial data is unavailable, the report will clearly state "Not disclosed" or "Data not publicly available as of [date]."
 
 ## Output
 
-Reports are generated in the `out` directory with the naming format: `company_report_COMPANY_NAME.docx`
+## Output
 
-Logs are written to the `logs` directory with daily rotation: `report_log_YYYY-MM-DD.txt`
+Reports are generated in the `out/` directory with the naming format: `company_report_COMPANY_NAME.docx`
 
-## Markdown Support
+Logs are written to the `logs/` directory with detailed execution information.
 
-The report generator supports:
-- Headers (H1-H3) using #, ##, ###
-- Bold text using **bold**
-- Bulleted lists using -
-- Automatic page breaks before Appendix and References sections
+## Handling Missing Financial Data
 
-## Environment Setup
+For private companies or when financial data is unavailable:
 
-1. Install required packages:
-```bash
-pip install openai python-docx python-dotenv
-```
+- The report will clearly state "Financial data not publicly disclosed as of [date]"
+- Any available context will be included (funding rounds, estimates from credible sources, etc.)
+- All information is properly cited with APA-formatted references
+- The system never fabricates numbers or data
 
-2. Set up your OpenAI API key in a `.env` file:
-```
-OPENAI_API_KEY=your_api_key_here
-```
+**Suggested alternatives when data is missing:**
+
+- Request the report with `--model gpt-4` for more thorough research
+- Check if the company has filed any public documents (even if private, some jurisdictions require filings)
+- Look for industry reports or analyst coverage that may have estimates
+- Consider proxy metrics (e.g., employee count growth, funding rounds, market share data)
 
 ## Project Structure
 
-- `runOpenAIPromptForDocx.py` - Main report generation script
-- `batchGenerateCompanyReports.py` - Batch processing script
+- `cli.py` - Main CLI for report generation
+- `setup.py` - Automated setup script
+- `report_service/` - Core report generation service
+- `openai-docx-generator/` - Document generation library (subrepo)
+- `prompts/` - Report templates (subrepo)
+- `out/` - Generated DOCX reports
+- `logs/` - Execution logs and cost tracking
 - `out/` - Generated DOCX reports
 - `logs/` - Daily log files
+
+## Updating Subrepos with multigit
+
+This project uses private subrepos for dependencies and templates. To update all subrepos, use the `multigit` tool:
+
+```bash
+multigit --clone   # To clone all subrepos initially
+multigit           # To update all subrepos to the latest commit
+```
+
+**Note:** Both subrepos are private. You must have the necessary access permissions (SSH keys or credentials) configured for your Git hosting service to successfully clone and update them.
+
+Run these commands from the project root directory. This ensures all dependencies and templates are up to date.
