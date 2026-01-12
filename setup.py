@@ -72,7 +72,7 @@ def main():
     else:
         print("   source .venv/bin/activate")
     print("3. Run a report:")
-    print('   python cli.py --company "Apple" --template corporateReport-Templatev3.pgsql')
+    print('   python cli.py --company "Apple" --template corporateReport-Template.pgsql')
     print("")
 
 if __name__ == "__main__":

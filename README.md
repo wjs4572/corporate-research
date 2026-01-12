@@ -37,20 +37,20 @@ This tool generates detailed company research reports using OpenAI's GPT model, 
 ### Single Company Report
 
 ```bash
-python cli.py --company "Apple Inc." --template corporateReport-Templatev3.pgsql
+python cli.py --company "Apple Inc." --template corporateReport-Template.pgsql
 ```
 
 ### Multiple Companies (Batch)
 
 ```bash
-python cli.py --company "Apple Inc." "Microsoft" "Google" --template corporateReport-Templatev3.pgsql
+python cli.py --company "Apple Inc." "Microsoft" "Google" --template corporateReport-Template.pgsql
 ```
 
 ### Optional Parameters
 
 ```bash
 python cli.py --company "Apple Inc." \
-  --template corporateReport-Templatev3.pgsql \
+  --template corporateReport-Template.pgsql \
   --model gpt-4 \
   --date "January 12, 2026" \
   --out_path ./custom_output
