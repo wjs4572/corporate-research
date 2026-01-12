@@ -1,0 +1,1 @@
+git+ssh://git@github.com/wjs4572/openai-docx-generator.git#egg=openai-docx-generator

@@ -1,0 +1,8 @@
+# Hash listing the subrepos this one depends on
+# Structure of each element: ["directory name"]="path to repo"
+# i.e.: REPOS=( ["sub1"]="git@gitolite:sub1" ["sub2"]="git@gitolite:sub2" )
+
+declare -A REPOS
+# REPOS=( ["sub1"]="git@gitolite:sub1" ["sub2"]="git@gitolite:sub2" )
+REPOS["openai-docx-generator"]="https://github.com/wjs4572/openai-docx-generator"
+REPOS["prompts"]="https://github.com/wjs4572/AIPrompts"
